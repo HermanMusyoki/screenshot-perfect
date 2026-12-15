@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Routing is TanStack Router file routes in `src/routes/` (the brief asked for React Router; this stack does not support it).
+- Every backend call goes through `src/lib/api.ts`, typed, with the base URL from `VITE_API_URL`. Why: one place decides between the live FastAPI service and demo data.
+- Each API function returns `{ data, demo }` and falls back to `src/lib/mockData.ts` when the URL is unset or the request fails; pages show `DemoBadge` when `demo` is true. Why: the pitch demo must never break.
+- UI text lives in `src/i18n/` as flat keys: `en.ts` defines the keys, `sw.ts` and `luo.ts` must have every key. Read it with `useLanguage().t`. New Dholuo lines are the English text plus `// TODO: translate to Dholuo`.
+- Images are compressed with `compressImage` (`src/lib/image.ts`) before any upload. Why: saves farmers' mobile data.
+- Team-editable values (WhatsApp number, impact stats, team list) are constants marked `TODO(team)`.
+- Brand colours are tokens in `src/styles.css` (`gold`, `sky`, `status-*`, `chat-*`); components never hard-code colours.
